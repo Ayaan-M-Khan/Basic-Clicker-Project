@@ -1,21 +1,28 @@
 # Basic Clicker Project
 
-A small React counter app, built as a first React project. Each feature teaches one React idea:
+A beginner-friendly React counter with selectable step sizes, progress milestones, and a count that survives reloads.
+
+## What you'll learn
 
 - **State** (`useState`): the count, and the step size (+1, +5 or +10).
 - **Disabled buttons that depend on state**: "Minus one" can't go below 0, and "Reset" is disabled at 0.
-- **Effects** (`useEffect` with a lazy `useState` initializer): the count is saved to `localStorage` and survives a page reload.
+- **Effects** (`useEffect` with a lazy `useState` initializer): the count is saved to `localStorage` and restored on reload when browser storage is available.
 - **Derived values and conditional rendering**: a message appears when you reach 10, 25, 50 or 100.
 - **Props**: the step-size buttons are a separate `StepPicker` component.
 
-## Running it
+## Run locally
 
 You need [Node.js](https://nodejs.org) 18 or later.
 
 ```sh
-npm install
-npm run dev       # open the address Vite prints, usually http://localhost:5173
-npm run build     # production build into dist/
+npm ci
+npm run dev
 ```
+
+Open the local URL Vite prints, usually `http://localhost:5173`. Try adding 10, reloading, then resetting the counter.
+
+Run `npm run build` to create a production build in `dist/`, and `npm run preview` to serve it locally.
+
+Start with [`src/App.jsx`](src/App.jsx) for the counter logic or [`src/StepPicker.jsx`](src/StepPicker.jsx) for the component that receives props.
 
 Built with React 19 and Vite 6.

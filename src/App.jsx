@@ -9,8 +9,12 @@ const MILESTONES = [10, 25, 50, 100];
 
 // Read the saved count once. If nothing is saved (or it looks wrong), start at 0.
 function loadSavedCount() {
-  const saved = Number(localStorage.getItem(STORAGE_KEY));
-  return Number.isInteger(saved) && saved > 0 ? saved : 0;
+  try {
+    const saved = Number(localStorage.getItem(STORAGE_KEY));
+    return Number.isSafeInteger(saved) && saved > 0 ? saved : 0;
+  } catch {
+    return 0;
+  }
 }
 
 export default function App() {
@@ -22,7 +26,11 @@ export default function App() {
   // useEffect runs after React updates the screen.
   // The [count] list means: run this again only when count changes.
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, String(count));
+    try {
+      localStorage.setItem(STORAGE_KEY, String(count));
+    } catch {
+      // The counter still works when the browser blocks storage.
+    }
   }, [count]);
 
   // Derived values: worked out from state on every render, so they never get out of sync.
