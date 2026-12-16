@@ -40,9 +40,9 @@ export default function App() {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <a className="brand" href="/" aria-label="React Starter home">
+        <a className="brand" href={import.meta.env.BASE_URL} aria-label="Basic Clicker Project home">
           <span className="brand-mark">R</span>
-          <span>React Starter</span>
+          <span>Basic Clicker Project</span>
         </a>
         <span className="topbar-note">
           <span className="status-dot" />

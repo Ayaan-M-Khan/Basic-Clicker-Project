@@ -1,5 +1,7 @@
 # Basic Clicker Project
 
+The project version is in [package.json](package.json).
+
 A beginner-friendly React counter with selectable step sizes, progress milestones, and a count that survives reloads.
 
 ## What you'll learn
